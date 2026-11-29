@@ -29,7 +29,10 @@ public class FxService {
     if (from.equals(to)) {
       return amount.setScale(2, RoundingMode.HALF_UP);
     }
-    return amount.multiply(usdRate(from)).divide(usdRate(to), 2, RoundingMode.HALF_UP);
+    return amount
+        .multiply(usdRate(from))
+        .setScale(2, RoundingMode.HALF_UP)
+        .divide(usdRate(to), 2, RoundingMode.HALF_UP);
   }
 
   private BigDecimal usdRate(String currency) {
